@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="author" content="Colin Moen">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Contacts</title>
+
+</head>
+
+<body>
+    <div id="grid">
+        <div id="top-row"></div>
+        <div id="middle-left">
+            <div id="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Slot #</th>
+                            <th>Number</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0</td>
+                            <td id="Arnold">Arnold</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td id="Sly">Sly</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td id="Dwayne">Dwayne</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td id="Vin">Vin</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td id="JCVD">JCVD</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td id="Steven">Steven</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="middle-center"></div>
+        <div id="middle-right"></div>
+        <div id="bottom-row"></div>
+    </div>
+
+    <script type="text/javascript">
+        const contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"]
+        let table = document.getElementById("table-container");
+        let seeList = prompt("Would you like to see your contacts list? (y/n)")
+        if (seeList.toLowerCase() === "y") {
+            table.style.display = "block";
+        }
+        else {
+            throw "Goodbye";
+        }
+        setTimeout(() => {
+            while (true) {
+                let userChoice = prompt("Please select a slot (0-5) associated with a name");
+                if (userChoice === null || userChoice === "") {
+                    alert("Contact does not exist");
+                    continue;
+                }
+                if (!isNaN(userChoice) && (Number(userChoice) >= 0 && Number(userChoice) <= 5)) {
+                    let name = contacts[Number(userChoice)];
+                    let selectAnother = prompt(`You selected ${name}! Would you like to select another? (y/n)`);
+                    if (selectAnother.toLowerCase() === "y") {
+                        continue;
+                    }
+                    else {
+                        alert("Goodbye!");
+                        break;
+                    }
+                }
+                else {
+                    alert("Contact does not exist");
+                    continue;
+                }
+            }
+        }, 500);
+    </script>
+</body>
+
+</html>
